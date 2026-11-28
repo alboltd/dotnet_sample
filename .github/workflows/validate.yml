@@ -1,0 +1,23 @@
+name: Validate .NET repair
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore from NuGet
+        run: dotnet restore VulnerableApp.sln --source https://api.nuget.org/v3/index.json
+      - name: Build
+        run: dotnet build VulnerableApp.sln --no-restore --configuration Release
+      - name: Test
+        run: dotnet test VulnerableApp.sln --no-build --configuration Release
