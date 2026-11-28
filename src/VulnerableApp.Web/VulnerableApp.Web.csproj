@@ -21,7 +21,7 @@
     <!-- ============== Serialization ============== -->
     <!-- Newtonsoft.Json 12.0.3 - CVE-2024-21907 (DoS via deeply nested JSON,
          StackOverflowException). Fixed in 13.0.1. -->
-    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
 
     <!-- System.Text.RegularExpressions older - ReDoS-related advisories -->
     <PackageReference Include="System.Text.RegularExpressions" Version="4.3.0" />
